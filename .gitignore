@@ -1,0 +1,11 @@
+# Profilul de browser folosit de Playwright MCP.
+# ATENTIE: contine cookie-urile sesiunilor logate (PieseAuto.ro, WhatsApp Web).
+# Nu se urca NICIODATA in git — cine il are, e logat ca voi.
+.browser-profile/
+
+# CSV-ul complet de stoc, daca il pui in radacina
+piese*.csv
+
+__pycache__/
+*.pyc
+.DS_Store

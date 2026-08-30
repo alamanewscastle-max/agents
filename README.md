@@ -6,6 +6,9 @@ pornind de la un CSV de stoc (5.523 rânduri) prea mare pentru un singur agent.
 Prompturile se rulează în **Grok** — 8 chat-uri, web search pornit, WhatsApp
 conectat la chat-urile 1-7. Vezi `prompturi-grok/CUM-PORNESTI-ECHIPA.md`.
 
+Pentru varianta cu browser condus de agent (login făcut de tine, sesiune
+preluată de agent), vezi `SETUP-LOCAL-BROWSER.md`.
+
 ## Structură
 
 ```
