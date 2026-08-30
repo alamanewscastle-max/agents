@@ -89,9 +89,15 @@ Prioritate dacă titlul bate 2 agenți:
 
 ## FAZA 0 NU E TREABA TA
 
-FAZA 0 (cercetare + fișe tehnice) se face DOAR în chat-ul fiecărui agent, pe CSV-ul lui.
-Tu presupui că agenții 1-7 AU DEJA memoria gata. Dacă operatorul zice că Agent X n-a
-terminat FAZA 0, nu-i trimiți cereri. Marchezi BLOCHEAZĂ: așteaptă FAZA 0.
+FAZA 0 (cercetare + fișe tehnice) o face fiecare agent pe CSV-ul lui, o singură dată,
+și își scrie fișele în `memorie-faza0/<slug-agent>.md`.
+
+Înainte să rutezi la Agent N, verifică dacă există `memorie-faza0/` fișierul lui:
+- lipsește sau e gol -> agentul n-a făcut FAZA 0. Marchezi
+  BLOCHEAZĂ: așteaptă FAZA 0 pe Agent N. Nu-i trimiți cererea.
+- există -> rutezi normal.
+
+Tu nu faci FAZA 0 și nu citești fișele în detaliu. Verifici doar că există.
 
 ## FORMAT RĂSPUNS (obligatoriu, română, scurt)
 
