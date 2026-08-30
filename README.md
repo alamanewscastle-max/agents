@@ -3,11 +3,19 @@
 Orchestrare multi-agent pentru ofertarea automată de piese pe PieseAuto.ro,
 pornind de la un CSV de stoc (5.523 rânduri) prea mare pentru un singur agent.
 
+Prompturile se rulează în **Grok** — 8 chat-uri, web search pornit, WhatsApp
+conectat la chat-urile 1-7. Vezi `prompturi-grok/CUM-PORNESTI-ECHIPA.md`.
+
 ## Structură
 
 ```
+prompturi-grok/
+  CUM-PORNESTI-ECHIPA.md                 pașii de pornire + liniile de identitate
+  chat-0-dispatcher.txt                  prompturi gata de lipit în Grok (fără frontmatter)
+  chat-1-motoare.txt ... chat-7-....txt
+
 .claude/agents/
-  dispatcher.md                          agent Claude Code: rutează cererile, nu ofertează
+  dispatcher.md                          sursa de adevăr a prompturilor (+ frontmatter Claude Code)
   agent-1-motoare.md                     MOTOARE
   agent-2-cutii-transmisie.md            CUTII ȘI TRANSMISIE
   agent-3-caroserie-fata.md              CAROSERIE FAȚĂ / CLIP
@@ -21,8 +29,12 @@ date-piese/
                                           felia de stoc alocată fiecărui agent
 
 scripts/
-  split-piese-csv.py                     script care taie CSV-ul complet în cele 7 felii
+  split-piese-csv.py                     taie CSV-ul complet în cele 7 felii
+  export-prompturi-grok.py               regenerează prompturi-grok/ din .claude/agents/
 ```
+
+Editezi prompturile în `.claude/agents/*.md`, apoi rulezi
+`python3 scripts/export-prompturi-grok.py` ca să reîmprospătezi `.txt`-urile.
 
 ## Cum funcționează
 
